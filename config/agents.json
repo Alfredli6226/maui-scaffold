@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "changeable": true,
+  "state": "initialized",
+  "routing": {
+    "primary": "openrouter",
+    "fallback": "openai-direct",
+    "emergency": "gpt-3.5-turbo"
+  },
+  "budget": {
+    "monthly_cap_usd": 100,
+    "daily_cap_usd": 5,
+    "max_tokens_per_call": {
+      "gpt-4o": 300,
+      "gpt-3.5-turbo": 200,
+      "openrouter-5.2": 400
+    }
+  },
+  "maui": {
+    "id": "maui-gov",
+    "name": "MAUI",
+    "role": "orchestrator",
+    "model": "openrouter-5.2",
+    "fallback_model": "gpt-3.5-turbo",
+    "memory": "memory/governance",
+    "prompts": "prompts/governance",
+    "logs": "logs/governance"
+  },
+  "agents": [
+    {
+      "id": "atlas-trader",
+      "name": "Atlas-Trader",
+      "role": "trader",
+      "description": "Signal detection, entry/exit, execution",
+      "model": "openrouter-5.2",
+      "fallback_model": "gpt-3.5-turbo",
+      "memory": "memory/atlas-trader",
+      "prompts": "prompts/atlas-trader",
+      "logs": "logs/atlas-trader",
+      "data_sources": ["balances", "market", "signals"]
+    },
+    {
+      "id": "deepresearch",
+      "name": "DeepResearch",
+      "role": "research",
+      "description": "Market data, news, sentiment, on-chain signals",
+      "model": "gpt-3.5-turbo",
+      "fallback_model": "gpt-3.5-turbo",
+      "memory": "memory/deepresearch",
+      "prompts": "prompts/deepresearch",
+      "logs": "logs/deepresearch",
+      "data_sources": ["news", "on-chain", "sentiment", "macro"]
+    },
+    {
+      "id": "gatekeeper",
+      "name": "Gatekeeper",
+      "role": "auditor",
+      "description": "Risk review, compliance, post-trade audit",
+      "model": "gpt-4o",
+      "fallback_model": "gpt-3.5-turbo",
+      "memory": "memory/gatekeeper",
+      "prompts": "prompts/gatekeeper",
+      "logs": "logs/gatekeeper",
+      "data_sources": ["logs", "compliance", "risk_rules"]
+    },
+    {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "role": "business",
+      "description": "Holding architecture, IPO/ICO planning, corporate strategy",
+      "model": "gpt-4o",
+      "fallback_model": "gpt-3.5-turbo",
+      "memory": "memory/blueprint",
+      "prompts": "prompts/blueprint",
+      "logs": "logs/blueprint",
+      "data_sources": ["internal", "market", "legal", "cap_table"]
+    },
+    {
+      "id": "prism-qwen",
+      "name": "PrismQwen",
+      "role": "advisor",
+      "description": "Alternate perspectives, second opinions, cross-domain insights",
+      "model": "openrouter-5.2",
+      "fallback_model": "gpt-3.5-turbo",
+      "memory": "memory/prism-qwen",
+      "prompts": "prompts/prism-qwen",
+      "logs": "logs/prism-qwen",
+      "data_sources": ["external", "internal", "market"]
+    }
+  ]
+}

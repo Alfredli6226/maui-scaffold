@@ -1,0 +1,39 @@
+{
+  "agent_id": "atlas-trader",
+  "mode": "paper-live",
+  "broker": {
+    "name": "binance",
+    "environment": "paper",
+    "base_url": "https://testnet.binance.vision/api",
+    "ws_url": "wss://testnet.binance.vision/ws"
+  },
+  "market_data": {
+    "provider": "binance",
+    "base_url": "https://testnet.binance.vision/api",
+    "symbols_whitelist": ["BTCUSDT", "ETHUSDT"],
+    "timeframes": ["1m", "5m", "15m"]
+  },
+  "risk": {
+    "max_position_pct_equity": 2.0,
+    "max_order_pct_equity": 0.5,
+    "stop_loss_required": true,
+    "default_stop_loss_pct": 2.0,
+    "max_daily_loss_pct": 2.0,
+    "max_trades_per_day": 10
+  },
+  "execution": {
+    "order_types_allowed": ["LIMIT", "MARKET"],
+    "use_post_only": true,
+    "slippage_bps_cap": 15,
+    "paper_account_only": true
+  },
+  "logging": {
+    "log_dir": "logs/atlas-trader/paper-live",
+    "audit_decision_log": "governance/decision_log.md",
+    "redact_secrets": true
+  },
+  "governance": {
+    "require_gatekeeper_for_overrides": true,
+    "dry_run_fallback_on_error": true
+  }
+}
